@@ -52,7 +52,9 @@ final class FileDisk {
 
         try place.remove(from: during)
         let after = try Mac.read(at: disk.volume, with: runProgram, record: place.numbers)
-        #expect(after == before)
+        // Not the whole Mac: the least that macOS needs is an estimate of its own, and differs from look to look.
+        #expect(after.size == before.size)
+        #expect(after.ours.isEmpty)
         #expect(try String(contentsOf: letter, encoding: .utf8) == "still here")
     }
 
