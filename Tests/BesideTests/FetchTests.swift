@@ -123,14 +123,16 @@ struct SealTests {
     @Test func noChangedSignatureIsAccepted() throws {
         let trial = try Trial()
         defer { trial.remove() }
-        let (list, first) = (try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"))
+        // The other signature is right, so only the changed one can be the reason.
+        let (list, first, second) = (try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa"))
+        #expect(Trial.seal.fits(list, openPGP: first, quantumSafe: second))
         // The two bytes in front of the numbers are only a hint for speed, and what is not signed may differ.
         for length in 0..<first.count { #expect(Signature(first.prefix(length)) == nil, "\(length) bytes") }
         #expect(Signature(first + Data([0])) == nil)
         for place in [0, 2, 3, 4, 5, 10, 60, first.count - 1, first.count - 40] {
             var changed = first
             changed[place] ^= 1
-            #expect(!Trial.seal.fits(list, openPGP: changed, quantumSafe: Data()), "byte \(place)")
+            #expect(!Trial.seal.fits(list, openPGP: changed, quantumSafe: second), "byte \(place)")
         }
     }
 
