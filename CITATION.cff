@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-mac
+message: >-
+  If you refer to beonux-mac in research or writing, please cite it
+  with these details.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-mac
+url: https://github.com/beonux/beonux-mac
+abstract: >-
+  Puts Beonux beside macOS on an Intel Mac with a T2 chip, and takes it away
+  again. Not finished: the start files are not put in place yet.
+keywords:
+  - macos
+  - swift
+  - dual-boot
+  - installer
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+version: 0.0.1
