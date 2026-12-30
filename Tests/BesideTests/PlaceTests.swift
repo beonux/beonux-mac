@@ -21,6 +21,9 @@ final class FileDisk {
         let said = try runProgram(["hdiutil", "attach", "-nobrowse", file])
         let line = said.split(separator: "\n").first { $0.contains("GUID_partition_scheme") }
         disk = String(try #require(line).prefix(while: { !$0.isWhitespace }))
+        // Everything below divides this disk, so it has to be the file and nothing else.
+        let facts = try plist(runProgram(["diskutil", "info", "-plist", disk]))
+        try #require(facts["BusProtocol"] as? String == "Disk Image", "\(disk) is not a disk image")
     }
 
     deinit {

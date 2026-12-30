@@ -9,10 +9,11 @@ public enum Write {
     static let piece = 4 * Int(Parts.mebibyte)
 
     /// `devices` is what `Place.add` returned. `progress` goes from 0 to 1.
-    public static func all(_ files: Fetch.Checked, to devices: [String: String], progress: (Double) -> Void) throws {
-        let whole = Double(Parts.all.reduce(0) { $0 + $1.size })
+    public static func all(_ files: Fetch.Checked, to devices: [String: String], parts: [Parts.Part] = Parts.all,
+                           progress: (Double) -> Void) throws {
+        let whole = Double(parts.reduce(0) { $0 + $1.size })
         var done = 0.0
-        for part in Parts.all {
+        for part in parts {
             guard let device = devices[part.name], let file = files.parts[part.name] else { throw Trouble.unknownDisk }
             // The raw device leaves out a cache that would hold gigabytes.
             try unpack(file, to: "/dev/r\(device)", size: part.size)

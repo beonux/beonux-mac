@@ -219,8 +219,11 @@ struct ReleaseTests {
         let place = Place(run: runProgram, record: disk.folder.appendingPathComponent("record"))
         let mac = try Mac.read(at: disk.volume, with: runProgram, record: place.numbers)
         let devices = try place.add(to: mac, space: Space.shared(size: mac.size, smallest: mac.smallest).get())
+        // Writing and reading back 4 GB takes many minutes on a slow Mac, so only `make full` fills the largest part.
+        let full = ProcessInfo.processInfo.environment["BEONUX_FULL"] != nil
+        let parts = Parts.all.map { Parts.Part(name: $0.name, kind: $0.kind, size: full ? $0.size : min($0.size, 64 * Parts.mebibyte)) }
         var last = 0.0
-        try Write.all(files, to: devices) { last = $0 }
+        try Write.all(files, to: devices, parts: parts) { last = $0 }
         #expect(last == 1)
         let device = try #require(devices["usr"])
         let start = try FileHandle(forReadingFrom: URL(fileURLWithPath: "/dev/r\(device)")).read(upToCount: 4096)
