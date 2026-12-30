@@ -18,8 +18,10 @@ Macs with an Intel processor and Apple's T2 chip, made from 2018 to 2020, with m
 | Make room beside macOS, and give it all back | works on a disk that is only a file |
 | Leave another Linux on the same Mac alone | works in a test |
 | Every screen in English and French, light and dark | drawn, not yet in a window |
-| Fetch Beonux and check its signatures | not yet |
+| Fetch Beonux, check its signatures and go on after a break | works with a trial release; Beonux itself has no release yet |
+| Write Beonux into its place and read it back | works on a disk that is only a file |
 | Copy the Wi-Fi files from macOS | a [script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) in beonux-core does it for a USB key |
+| Put the start files in place | not yet |
 | Start Beonux without holding a key | not yet |
 
 [What a person does and sees](docs/EXPERIENCE.md) describes the whole way, and what was cut from it.
@@ -27,6 +29,8 @@ Macs with an Intel processor and Apple's T2 chip, made from 2018 to 2020, with m
 ## How it keeps macOS safe
 
 macOS's own `diskutil` makes every change to the disk. Each step leaves a disk that starts macOS. The app writes down the number of every partition that it makes, and removes only those.
+
+Nothing on the disk changes before everything has arrived and its signature is right. macOS checks the signature, and from macOS 26 on also the quantum-safe one. An older macOS does not know that kind, so there the app checks only the first. Beonux itself checks both at every update.
 
 macOS keeps at least 30 GB free, so that it can still update itself.
 

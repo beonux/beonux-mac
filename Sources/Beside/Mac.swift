@@ -69,6 +69,10 @@ public typealias Run = @Sendable ([String]) throws -> String
 public enum Trouble: Error, Equatable, Sendable {
     case unknownDisk
     case failed(String)
+    /// Beonux could not be reached. Trying again goes on where it stopped.
+    case offline
+    /// What arrived is not what Beonux signed.
+    case untrue
 }
 
 func plist(_ text: String) throws -> [String: Any] {
