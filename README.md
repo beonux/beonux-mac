@@ -7,7 +7,7 @@
 <h1 align="center">beonux-mac</h1>
 
 <p align="center">
-  You open an app on your Mac, press one button, and your Mac starts Beonux, with macOS and everything in it still there. In preparation.
+  You will open an app on your Mac, press one button, and your Mac will start Beonux, with macOS and everything in it still there. In preparation.
 </p>
 
 <p align="center">
@@ -154,7 +154,7 @@ There is no comparison with another project yet. [What a person does and sees](d
 
 ## Benchmarks
 
-`make bench` measures the two steps that take time, on 256 MiB of which half can be packed. The target is a file, so the numbers say how fast the program is, and nothing about the disk of your Mac. Nobody has measured it on a Mac with a T2 chip yet.
+`make bench` measures the two steps that take time, on a test file of 256 MiB, half of which can be compressed. The target is a file, so the numbers say how fast the program is, and nothing about the disk of your Mac. Nobody has measured it on a Mac with a T2 chip yet.
 
 | Step | Apple M1 Pro, 31 December 2026 |
 | :--- | :--- |
