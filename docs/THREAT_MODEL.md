@@ -28,7 +28,6 @@ What comes over the network counts as hostile until its signature is right. [Fig
 ## What is not stopped
 
 - **An older macOS checks one signature.** Before macOS 26 the app does not check the quantum-safe one.
-- **The first signature is not tried by itself.** On macOS 26 a changed one is refused in the tests, but the quantum-safe one is missing there too. So the tests do not show that the first check works alone.
 - **An old release.** The app takes the version that the release page calls the latest. An older list with a right signature would be accepted.
 - **Another program of the same person.** It could change a file in the folder between its check and its use. `Write` compares the disk with the file, not with the signed list again.
 - **The power goes between two lines.** If it goes after `diskutil` has made a partition and before its number is in the record, the app does not know that partition as its own and leaves it there.

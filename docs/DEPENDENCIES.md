@@ -25,4 +25,4 @@ The app has no package from anybody. `make check` compares the second table with
 | `ossf/scorecard-action` | by commit | Measures how this repository is kept |
 | `ubuntu` | 26.04, by digest | The development container, for all that needs no Mac |
 
-`ruff`, in `.github/ruff.txt` with its checksum, checks our Python in CI.
+`ruff`, in `.github/ruff.txt` with its checksum, checks our Python in CI. `reuse` 6.3.0, with `chardet` 7.8.0, checks that every file names its owner and licence.
