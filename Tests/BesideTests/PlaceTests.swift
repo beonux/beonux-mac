@@ -99,6 +99,11 @@ final class FileDisk {
         #expect(try Mac.read(with: mac.run, record: place.numbers) == before)
     }
 
+    @Test func aPauseLastsAsLongAsItSays() {
+        let place = Place(run: { _ in "" }, record: FileManager.default.temporaryDirectory)
+        #expect(ContinuousClock().measure { place.pause(1) } >= .milliseconds(900))
+    }
+
     @Test func aProgramThatFailsSaysWhy() {
         #expect(throws: Trouble.failed("no such thing")) { try runProgram(["sh", "-c", "echo no such thing >&2; exit 3"]) }
         #expect(throws: Trouble.failed("said here")) { try runProgram(["sh", "-c", "echo said here; exit 3"]) }
