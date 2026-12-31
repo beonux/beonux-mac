@@ -32,10 +32,7 @@ public struct Mac: Equatable, Sendable {
         guard stores.count == 1, let partition = stores[0]["APFSPhysicalStore"] as? String else {
             throw Trouble.unknownDisk
         }
-        let limits = try plist(run(["diskutil", "apfs", "resizeContainer", partition, "limits", "-plist"]))
-        guard let size = limits["CurrentSize"] as? Int64, let smallest = limits["MinimumSizePreferred"] as? Int64 else {
-            throw Trouble.unknownDisk
-        }
+        let (size, smallest) = try sizes(of: partition, with: run)
         let disk = "disk" + partition.dropFirst(4).prefix(while: \.isNumber)
         let list = try plist(run(["diskutil", "list", "-plist", disk]))
         return Mac(
@@ -45,6 +42,15 @@ public struct Mac: Equatable, Sendable {
             hasPower: hasPower(try run(["pmset", "-g", "batt"])),
             ours: Parts.found(in: list, record: record)
         )
+    }
+
+    /// How large macOS is on this partition, and the least that it needs.
+    static func sizes(of partition: String, with run: Run) throws -> (size: Int64, smallest: Int64) {
+        let limits = try plist(run(["diskutil", "apfs", "resizeContainer", partition, "limits", "-plist"]))
+        guard let size = limits["CurrentSize"] as? Int64, let smallest = limits["MinimumSizePreferred"] as? Int64 else {
+            throw Trouble.unknownDisk
+        }
+        return (size, smallest)
     }
 
     /// The name under which the T2 chip's choice is kept.

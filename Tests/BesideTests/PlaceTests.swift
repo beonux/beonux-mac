@@ -78,6 +78,27 @@ final class FileDisk {
         #expect(mac.theirs == ["disk0s1", "disk0s2"])
     }
 
+    /// `diskutil` said on a Mac with Intel that it had resized, and the size was the old one.
+    @Test(arguments: [2, 5]) func theSpaceIsAskedForAgainUntilMacOSHasIt(refusals: Int) throws {
+        let mac = MadeUpDisk(steps: .max)
+        mac.refusals = refusals
+        let record = FileManager.default.temporaryDirectory.appendingPathComponent("record-\(UInt32.random(in: 0...UInt32.max))")
+        defer { try? FileManager.default.removeItem(at: record) }
+        let place = Place(run: mac.run, record: record, pause: { _ in })
+        let before = try Mac.read(with: mac.run, record: place.numbers)
+        _ = try place.add(to: before, space: Space.shared(size: before.size, smallest: before.smallest).get())
+        let during = try Mac.read(with: mac.run, record: place.numbers)
+        guard refusals < 5 else {
+            #expect(throws: Trouble.failed("macOS did not take the free space back. Restart the Mac and try again.")) {
+                try place.remove(from: during)
+            }
+            #expect(!place.numbers.isEmpty)
+            return
+        }
+        try place.remove(from: during)
+        #expect(try Mac.read(with: mac.run, record: place.numbers) == before)
+    }
+
     @Test func aProgramThatFailsSaysWhy() {
         #expect(throws: Trouble.failed("no such thing")) { try runProgram(["sh", "-c", "echo no such thing >&2; exit 3"]) }
         #expect(throws: Trouble.failed("said here")) { try runProgram(["sh", "-c", "echo said here; exit 3"]) }
@@ -90,6 +111,8 @@ final class MadeUpDisk: @unchecked Sendable {
     private var parts = [part("disk0s1", "EFI", "EFI"), part("disk0s2", "MACOS")]
     private var size = 500 * Space.gigabyte
     private var left: Int
+    /// How often it says that macOS has the space, and it has not.
+    var refusals = 0
     private var count = 2
 
     init(steps: Int) { left = steps }
@@ -102,6 +125,7 @@ final class MadeUpDisk: @unchecked Sendable {
         switch words.dropFirst().first {
         case "addPartition": try add(words[3].trimmingCharacters(in: ["%"]))
         case "eraseVolume": parts.removeAll { $0["DeviceIdentifier"] as? String == words[4] }
+        case "apfs" where words[4] == "0" && refusals > 0: refusals -= 1
         case "apfs" where words[4] == "0": size = whole
         case "apfs" where words[4] != "limits":
             try add("Microsoft Basic Data")

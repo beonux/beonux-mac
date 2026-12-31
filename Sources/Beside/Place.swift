@@ -11,10 +11,13 @@ public struct Place {
     let run: Run
     /// The file with the numbers of the partitions that are ours. It lies in macOS.
     let record: URL
+    /// Waits for a number of seconds.
+    let pause: @Sendable (UInt32) -> Void
 
-    public init(run: @escaping Run, record: URL) {
+    public init(run: @escaping Run, record: URL, pause: @escaping @Sendable (UInt32) -> Void = { sleep($0) }) {
         self.run = run
         self.record = record
+        self.pause = pause
     }
 
     /// The numbers that were written down. None if there is no such file.
@@ -46,8 +49,19 @@ public struct Place {
         for device in mac.ours {
             _ = try run(["diskutil", "eraseVolume", "free", "free", device])
         }
-        _ = try run(["diskutil", "apfs", "resizeContainer", mac.partition, "0"])
+        try giveBack(to: mac)
         try? FileManager.default.removeItem(at: record)
+    }
+
+    /// Let macOS grow into the free space. `diskutil` can say that it did and leave the size as it was, right after
+    /// partitions went away, so the size is read again and it is asked once more.
+    private func giveBack(to mac: Mac) throws {
+        for seconds: UInt32 in [1, 2, 4, 8, 0] {
+            _ = try run(["diskutil", "apfs", "resizeContainer", mac.partition, "0"])
+            if try mac.ours.isEmpty || Mac.sizes(of: mac.partition, with: run).size > mac.size { return }
+            pause(seconds)
+        }
+        throw Trouble.failed("macOS did not take the free space back. Restart the Mac and try again.")
     }
 
     private func list(_ disk: String) throws -> [String: Any] {
