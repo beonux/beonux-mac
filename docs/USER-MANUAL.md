@@ -14,7 +14,7 @@ Click the Apple menu, then **About This Mac**.
 | Chip: Apple M1 or later | Beonux cannot start on it yet |
 | Processor: Intel, and an older year | This app is not for it. A USB key may work |
 
-You need macOS 13 or later. You also need enough free space for macOS to keep 30 GB and Beonux to get at least 32 GB.
+You need macOS 13 or later. You also need free space: 30 GB for macOS and at least 32 GB for Beonux.
 
 ## Before you begin
 
