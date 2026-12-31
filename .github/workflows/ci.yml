@@ -23,10 +23,13 @@ jobs:
         # The second one has an Intel processor, like the Macs that this is for.
         system: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.system }}
-    timeout-minutes: 20
+    # The Mac with Intel resizes two real disk images in 13 to 15 minutes, and does it once more if macOS keeps the old size.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: make check
+        env:
+          BEONUX_PATIENCE: ${{ matrix.system == 'macos-26-intel' && '2100' || '360' }}
       - run: make pictures

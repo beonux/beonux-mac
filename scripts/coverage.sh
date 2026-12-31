@@ -4,7 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# The tests take a minute. After six they hang: this says where, and stops the programs that they started.
+# The tests take a minute, and a quarter of an hour on GitHub's Mac with Intel, which has more patience in ci.yml.
+# After that they hang: this says where, and stops the programs that they started.
 watch() {
   sleep "${BEONUX_PATIENCE:-360}"
   echo "The tests hang. What runs, and where they wait:"
