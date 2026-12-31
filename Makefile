@@ -3,6 +3,8 @@
 # Every test, and every line of the core reached by one.
 check:
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_links.py
+	@python3 -I scripts/check_versions.py
 	@bash scripts/coverage.sh
 
 # The same tests with every part in its real size. Before a release: it writes and reads back 4 GB.
