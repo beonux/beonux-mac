@@ -5,12 +5,29 @@ import Testing
 
 @testable import Beside
 
+/// Whoever has it may change a disk. On a Mac with Intel, two `diskutil` that each resized a trial disk waited for each
+/// other for ever. The app never has two.
+final class Turn {
+    private static let free = DispatchSemaphore(value: 1)
+    init() { Self.free.wait() }
+    deinit { Self.free.signal() }
+}
+
+/// What happened, in its order, from more than one thread.
+final class Record: @unchecked Sendable {
+    private let lock = NSLock()
+    private var all: [String] = []
+    var words: [String] { lock.withLock { all } }
+    func add(_ word: String) { lock.withLock { all.append(word) } }
+}
+
 /// A disk that is only a file, divided like that of a Mac. No real disk is touched.
 final class FileDisk {
     let folder: URL
     let name = "Trial\(UInt32.random(in: 0...UInt32.max))"
     var volume: String { "/Volumes/\(name)" }
     private let disk: String
+    private let turn = Turn()
 
     init(gigabytes: Int) throws {
         folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
@@ -33,6 +50,18 @@ final class FileDisk {
 }
 
 @Suite(.serialized) struct PlaceTests {
+    @Test func theNextTrialDiskWaitsForTheOneBefore() throws {
+        let order = Record()
+        var first: Turn? = Turn()
+        let second = Thread { _ = Turn(); order.add("second") }
+        second.start()
+        Thread.sleep(forTimeInterval: 0.2)
+        order.add("first")
+        first = nil
+        while !second.isFinished { Thread.sleep(forTimeInterval: 0.01) }
+        #expect(first == nil && order.words == ["first", "second"])
+    }
+
     @Test func beonuxMovesInAndOutAndTheFilesOfMacOSStay() throws {
         let disk = try FileDisk(gigabytes: 200)
         let letter = URL(fileURLWithPath: disk.volume).appendingPathComponent("letter.txt")
