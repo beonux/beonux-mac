@@ -9,7 +9,7 @@ cd "$(dirname "$0")/.."
 watch() {
   sleep "${BEONUX_PATIENCE:-360}"
   echo "The tests hang. What runs, and where they wait:"
-  ps -axo pid,ppid,etime,command | grep -E 'hdiutil|diskutil|gzip|swiftpm|xctest' | grep -v grep || true
+  ps -o pid,ppid,etime,command -p "$(pgrep -d , -f 'hdiutil|diskutil|gzip|swiftpm|xctest')" || true
   local tests
   tests=$(pgrep -f 'swiftpm-testing-helper|xctest' | tail -1) || return 0
   sample "$tests" 2 -mayDie 2>/dev/null | grep -E 'Beside|Process|read|wait|Thread_' | head -60 || true

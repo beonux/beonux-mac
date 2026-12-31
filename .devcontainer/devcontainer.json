@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Sebastien Rousseau and Beonux contributors
+// SPDX-License-Identifier: MIT OR Apache-2.0
+// For the pages, the scripts and the release. The app itself needs a Mac. See DEVELOPMENT.md.
+{
+  "name": "beonux-mac",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu"
+}

@@ -122,6 +122,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
 | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
 | [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
 | [beonux-i18n](https://github.com/beonux/beonux-i18n) | The words of every translation, their style rules and one check. | Project |
 | [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
@@ -153,7 +154,12 @@ There is no comparison with another project yet. [What a person does and sees](d
 
 ## Benchmarks
 
-Nothing is measured yet: the app has not written to the disk of a real Mac. A time from a disk that is only a file would say nothing about yours.
+`make bench` measures the two steps that take time, on 256 MiB of which half can be packed. The target is a file, so the numbers say how fast the program is, and nothing about the disk of your Mac. Nobody has measured it on a Mac with a T2 chip yet.
+
+| Step | Apple M1 Pro, 31 December 2026 |
+| :--- | :--- |
+| Check the fingerprint of a file | 3,100 MiB each second |
+| Unpack, write and read back | 420 MiB each second |
 
 ---
 
@@ -210,10 +216,12 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 ## Documentation
 
+- [Manual](docs/USER-MANUAL.md): which Macs, what will happen, and how to go back
 - [What a person does and sees](docs/EXPERIENCE.md): the whole way, and what was cut from it
 - [Architecture](docs/ARCHITECTURE.md): how the parts fit together
 - [Threat model](docs/THREAT_MODEL.md): what it protects against, and what not
 - [Development](DEVELOPMENT.md): the commands
+- [Packaging](docs/PACKAGING.md), [checking a release](docs/VERIFYING.md) and [what we take from others](docs/DEPENDENCIES.md)
 - [Contributing](CONTRIBUTING.md) and [support](SUPPORT.md)
 - [Changelog](CHANGELOG.md)
 

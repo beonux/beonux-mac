@@ -2,6 +2,17 @@
 
 ## [0.0.1] - Unreleased
 
+### Highlights
+
+* **Beside macOS, not instead of it**: it finds out how much space is free, makes room and gives everything back. Tried on a disk that is only a file; there is no app to open yet.
+* **Only what Beonux signed**: every file is checked before the disk is changed, and read back afterwards.
+
+### Changes
+
+- A manual, and pages on packaging, on checking a release and on what we take from others.
+- `make bench` measures how fast a file is checked and written. `make pages` runs every check that needs no Mac.
+- What a stranger could send is tried in 2,000 damaged forms in each run.
+- A release has its source, two lists of its files and their checksums. Each change of its files is a trial.
 - Finds out how much space Beonux may take, makes room beside macOS, and gives it back.
 - After a removal it looks whether macOS has the space again, and asks once more. An Intel Mac said yes and had not.
 - Every screen in English and French, in light and dark.
