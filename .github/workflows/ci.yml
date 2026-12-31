@@ -35,6 +35,20 @@ jobs:
       - run: make pictures
       - run: make bench
 
+  older:
+    name: Test on an older Mac (macos-15)
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      # The Swift of the other jobs, so that only the system is older. The app checks one signature here.
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: swift test
+      - run: make pictures
+
   pages:
     name: Pages and scripts
     runs-on: ubuntu-latest

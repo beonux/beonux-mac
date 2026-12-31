@@ -6,6 +6,7 @@
 | :--- | :--- |
 | `make check` | Everything below that takes no more than a few minutes: the pages, then every test. It fails if a line of `Sources/Beside` is reached by none |
 | `make pages` | What needs no Mac: links, form and names of the pages, the size of each function, and the tests of our scripts |
+| `make lint` | The form of the Swift code, with the formatter that comes with Swift. `swift format -i -r Sources Tests Package.swift` puts it right |
 | `make bench` | How fast a file is checked, and written and read back |
 | `make full` | The same tests with every part in its real size. It writes and reads back 4 GB |
 | `make pictures` | Draws every screen into `build/pictures`, in both languages and both themes |
@@ -24,6 +25,6 @@ A function has at most 60 lines, a cyclomatic complexity of 10, a cognitive one 
 
 ## Quantum-safe signature
 
-The check of the quantum-safe signature runs only on macOS 26 or later. On an older macOS its test does not run.
+The check of the quantum-safe signature runs only on macOS 26 or later. On an older macOS its test does not run. CI therefore tests on macOS 26 and on macOS 15, the oldest that GitHub has with this Swift. The app is built for macOS 13, and nobody has tried it on 13 or 14.
 
 [Architecture](docs/ARCHITECTURE.md) says how the parts fit together, the [threat model](docs/THREAT_MODEL.md) what they protect against, [what a person does and sees](docs/EXPERIENCE.md) describes the whole way, and [AGENTS.md](AGENTS.md) has the rules of the repository.

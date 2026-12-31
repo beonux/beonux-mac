@@ -7,9 +7,12 @@ import Testing
 struct ScreenTests {
     private let space = Space(before: 500 * Space.gigabyte, macOS: 436 * Space.gigabyte)
 
-    private func mac(smallest: Int64 = 200, protection: Mac.Protection = .on, intel: Bool = true, power: Bool = true,
-                     ours: [String] = []) -> Mac {
-        Mac(disk: "disk0", partition: "disk0s2", size: 500 * Space.gigabyte, smallest: smallest * Space.gigabyte,
+    private func mac(
+        smallest: Int64 = 200, protection: Mac.Protection = .on, intel: Bool = true, power: Bool = true,
+        ours: [String] = []
+    ) -> Mac {
+        Mac(
+            disk: "disk0", partition: "disk0s2", size: 500 * Space.gigabyte, smallest: smallest * Space.gigabyte,
             protection: protection, hasIntel: intel, hasPower: power, ours: ours)
     }
 
@@ -27,13 +30,17 @@ struct ScreenTests {
     }
 
     private var all: [Screen] {
-        [.welcome(space), .working(0.5), .allow, .ready, .here, .stopped(.appleProcessor), .stopped(.tooLittle(gigabytes: 7)),
-         .stopped(.battery), .stopped(.unknownDisk)]
+        [
+            .welcome(space), .working(0.5), .allow, .ready, .here, .stopped(.appleProcessor),
+            .stopped(.tooLittle(gigabytes: 7)),
+            .stopped(.battery), .stopped(.unknownDisk),
+        ]
     }
 
     @Test func bothLanguagesOfferTheSameThings() {
         for screen in all {
-            let english = Words(for: screen, french: false), french = Words(for: screen, french: true)
+            let english = Words(for: screen, french: false)
+            let french = Words(for: screen, french: true)
             #expect(english != french)
             #expect((english.button == nil) == (french.button == nil))
             #expect((english.other == nil) == (french.other == nil))
@@ -46,7 +53,9 @@ struct ScreenTests {
         for screen in all {
             for french in [false, true] {
                 let words = Words(for: screen, french: french)
-                let said = ([words.title, words.text, words.button, words.other, words.note] + words.steps).compactMap { $0 }
+                let said = ([words.title, words.text, words.button, words.other, words.note] + words.steps).compactMap {
+                    $0
+                }
                 for bad in ["partition", "disk0", "EFI", "APFS", "Terminal", "error", "erreur", "—"] {
                     #expect(!said.joined(separator: " ").contains(bad), "\(bad) in \(words.title)")
                 }

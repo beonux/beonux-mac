@@ -28,7 +28,8 @@ struct Release: Equatable {
         let stem = start.name.dropLast(".efi".count)
         var parts: [String: File] = [:]
         for part in Parts.all {
-            guard let file = Release.one(ours, { $0.hasPrefix("\(stem).\(part.name).") && $0.hasSuffix(".raw.gz") }) else { return nil }
+            guard let file = Release.one(ours, { $0.hasPrefix("\(stem).\(part.name).") && $0.hasSuffix(".raw.gz") })
+            else { return nil }
             parts[part.name] = file
         }
         (self.start, self.parts) = (start, parts)

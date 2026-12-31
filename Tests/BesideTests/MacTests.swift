@@ -14,7 +14,8 @@ func answers(_ known: [String: String]) -> Run {
 }
 
 func xml(_ words: [String: Any]) throws -> String {
-    String(decoding: try PropertyListSerialization.data(fromPropertyList: words, format: .xml, options: 0), as: UTF8.self)
+    String(
+        decoding: try PropertyListSerialization.data(fromPropertyList: words, format: .xml, options: 0), as: UTF8.self)
 }
 
 /// The answers of a Mac with a disk of 500 GB.
@@ -38,14 +39,18 @@ func part(_ device: String, _ number: String, _ kind: String = "Apple_APFS") -> 
 struct MacTests {
     @Test func aMacIsReadWithoutAQuestionToThePerson() throws {
         let mac = try Mac.read(with: answers(aMac()), record: [])
-        #expect(mac == Mac(disk: "disk0", partition: "disk0s2", size: 500_000_000_000, smallest: 200_000_000_000,
-                           protection: .off, hasIntel: true, hasPower: true, ours: []))
+        #expect(
+            mac
+                == Mac(
+                    disk: "disk0", partition: "disk0s2", size: 500_000_000_000, smallest: 200_000_000_000,
+                    protection: .off, hasIntel: true, hasPower: true, ours: []))
     }
 
     @Test func aDiskWithTwoDigitsKeepsItsName() throws {
         let store: [String: Any] = ["APFSPhysicalStores": [["APFSPhysicalStore": "disk12s2"]]]
         var known = try aMac(changed: ["diskutil info -plist /": xml(store)])
-        known["diskutil apfs resizeContainer disk12s2 limits -plist"] = known["diskutil apfs resizeContainer disk0s2 limits -plist"]
+        known["diskutil apfs resizeContainer disk12s2 limits -plist"] =
+            known["diskutil apfs resizeContainer disk0s2 limits -plist"]
         known["diskutil list -plist disk12"] = known["diskutil list -plist disk0"]
         #expect(try Mac.read(with: answers(known), record: []).disk == "disk12")
     }
@@ -57,8 +62,10 @@ struct MacTests {
         }
     }
 
-    @Test(arguments: [("'AC Power' 3%", true), ("'Battery Power' 50%;", true), ("'Battery Power'\t49%;", false),
-                      ("'Battery Power' 100%", true), ("'Battery Power' %", false), ("", true)])
+    @Test(arguments: [
+        ("'AC Power' 3%", true), ("'Battery Power' 50%;", true), ("'Battery Power'\t49%;", false),
+        ("'Battery Power' 100%", true), ("'Battery Power' %", false), ("", true),
+    ])
     func aMacOnBatteryNeedsHalfOfIt(answer: String, enough: Bool) {
         #expect(Mac.hasPower(answer) == enough)
     }
@@ -79,8 +86,10 @@ struct MacTests {
 
     @Test func anotherLinuxOnTheSameMacIsNeverOurs() throws {
         let usr = Parts.all[2].kind
-        let parts = [part("disk0s1", "A"), part("disk0s2", "B", "Apple_Boot"), part("disk0s3", "OURS", usr),
-                     part("disk0s4", "C", "Apple_Boot"), part("disk0s5", "THEIRS", usr), part("disk0s6", "D", "Apple_Boot")]
+        let parts = [
+            part("disk0s1", "A"), part("disk0s2", "B", "Apple_Boot"), part("disk0s3", "OURS", usr),
+            part("disk0s4", "C", "Apple_Boot"), part("disk0s5", "THEIRS", usr), part("disk0s6", "D", "Apple_Boot"),
+        ]
         let mac = try Mac.read(with: answers(aMac(partitions: parts)), record: ["OURS"])
         #expect(mac.ours == ["disk0s4", "disk0s3"])
     }
@@ -92,7 +101,9 @@ struct MacTests {
     }
 
     @Test func twoNewPartitionsAtOnceStopTheWork() {
-        let list: [String: Any] = ["AllDisksAndPartitions": [["Partitions": [part("disk0s3", "X"), part("disk0s4", "Y")]]]]
+        let list: [String: Any] = [
+            "AllDisksAndPartitions": [["Partitions": [part("disk0s3", "X"), part("disk0s4", "Y")]]]
+        ]
         #expect(throws: Trouble.unknownDisk) { try Parts.added(before: [], after: list) }
         #expect(throws: Trouble.unknownDisk) { try Parts.added(before: Listed.all(in: list), after: list) }
     }

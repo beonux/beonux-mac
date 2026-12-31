@@ -30,8 +30,10 @@ public struct Place {
     public func add(to mac: Mac, space: Space) throws -> [String: String] {
         guard mac.ours.isEmpty, space.before == mac.size else { throw Trouble.failed("the disk has changed") }
         var last = try make(on: mac.disk) {
-            ["diskutil", "apfs", "resizeContainer", mac.partition, "\(space.macOS)b",
-             "FAT32", Parts.label, "\(1024 * Parts.mebibyte)b", "free", "free", "0"]
+            [
+                "diskutil", "apfs", "resizeContainer", mac.partition, "\(space.macOS)b",
+                "FAT32", Parts.label, "\(1024 * Parts.mebibyte)b", "free", "free", "0",
+            ]
         }
         var devices = ["start": last]
         for part in Parts.all {
@@ -73,15 +75,19 @@ public struct Place {
         let before = Listed.all(in: try list(disk))
         _ = try run(command())
         let new = try Parts.added(before: before, after: try list(disk))
-        try FileManager.default.createDirectory(at: record.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try numbers.union([new.number]).sorted().joined(separator: "\n").write(to: record, atomically: true, encoding: .utf8)
+        try FileManager.default.createDirectory(
+            at: record.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try numbers.union([new.number]).sorted().joined(separator: "\n").write(
+            to: record, atomically: true, encoding: .utf8)
         return new.device
     }
 }
 
 /// Run a program of macOS. Its words go to it one by one, never through a shell.
 public func runProgram(_ words: [String]) throws -> String {
-    let process = Process(), output = Pipe(), errors = Pipe()
+    let process = Process()
+    let output = Pipe()
+    let errors = Pipe()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
     process.arguments = words
     process.environment = ["PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C"]

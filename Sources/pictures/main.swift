@@ -23,7 +23,8 @@ let screens: [(String, Screen)] = [
                 let renderer = ImageRenderer(content: view)
                 renderer.scale = 2
                 guard let image = renderer.cgImage else { fatalError("\(name) was not drawn") }
-                let file = folder.appendingPathComponent("\(name)-\(french ? "fr" : "en")-\(dark ? "dark" : "light").png")
+                let file = folder.appendingPathComponent(
+                    "\(name)-\(french ? "fr" : "en")-\(dark ? "dark" : "light").png")
                 try NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])?.write(to: file)
             }
         }

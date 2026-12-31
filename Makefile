@@ -3,7 +3,7 @@
 export PYTHONDONTWRITEBYTECODE := 1
 
 # Every test, and every line of the core reached by one.
-check: pages
+check: pages lint
 	@bash scripts/coverage.sh
 
 # Everything that needs no Mac: the pages, the size of each function, and the scripts with their own tests.
@@ -20,6 +20,10 @@ pages:
 	@python3 -I scripts/check_complexity.py
 	@bash -n scripts/release.sh scripts/coverage.sh scripts/bench.sh
 	@python3 -m unittest discover -q -s checks
+
+# The form of the Swift code, looked at with the formatter that comes with Swift.
+lint:
+	@swift format lint --strict -r Sources Tests Package.swift
 
 # How fast a file is checked, written and read back, into a file and not onto a disk.
 bench:

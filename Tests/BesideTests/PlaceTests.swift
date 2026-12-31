@@ -16,8 +16,10 @@ final class FileDisk {
         folder = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let file = folder.appendingPathComponent("mac.sparseimage").path
-        _ = try runProgram(["hdiutil", "create", "-quiet", "-size", "\(gigabytes)g", "-type", "SPARSE",
-                            "-layout", "GPTSPUD", "-fs", "APFS", "-volname", name, file])
+        _ = try runProgram([
+            "hdiutil", "create", "-quiet", "-size", "\(gigabytes)g", "-type", "SPARSE",
+            "-layout", "GPTSPUD", "-fs", "APFS", "-volname", name, file,
+        ])
         let said = try runProgram(["hdiutil", "attach", "-nobrowse", file])
         let line = said.split(separator: "\n").first { $0.contains("GUID_partition_scheme") }
         disk = String(try #require(line).prefix(while: { !$0.isWhitespace }))
@@ -64,7 +66,8 @@ final class FileDisk {
     /// The power can go, or a person can stop the work, behind every single step.
     @Test(arguments: 1...3) func whatWasBegunCanAlwaysBeRemoved(steps: Int) throws {
         let mac = MadeUpDisk(steps: steps)
-        let record = FileManager.default.temporaryDirectory.appendingPathComponent("record-\(steps)-\(UInt32.random(in: 0...UInt32.max))")
+        let record = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "record-\(steps)-\(UInt32.random(in: 0...UInt32.max))")
         let place = Place(run: mac.run, record: record)
         let before = try Mac.read(with: mac.run, record: place.numbers)
         let space = try Space.shared(size: before.size, smallest: before.smallest).get()
@@ -82,7 +85,8 @@ final class FileDisk {
     @Test(arguments: [2, 5]) func theSpaceIsAskedForAgainUntilMacOSHasIt(refusals: Int) throws {
         let mac = MadeUpDisk(steps: .max)
         mac.refusals = refusals
-        let record = FileManager.default.temporaryDirectory.appendingPathComponent("record-\(UInt32.random(in: 0...UInt32.max))")
+        let record = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "record-\(UInt32.random(in: 0...UInt32.max))")
         defer { try? FileManager.default.removeItem(at: record) }
         let place = Place(run: mac.run, record: record, pause: { _ in })
         let before = try Mac.read(with: mac.run, record: place.numbers)
@@ -105,7 +109,9 @@ final class FileDisk {
     }
 
     @Test func aProgramThatFailsSaysWhy() {
-        #expect(throws: Trouble.failed("no such thing")) { try runProgram(["sh", "-c", "echo no such thing >&2; exit 3"]) }
+        #expect(throws: Trouble.failed("no such thing")) {
+            try runProgram(["sh", "-c", "echo no such thing >&2; exit 3"])
+        }
         #expect(throws: Trouble.failed("said here")) { try runProgram(["sh", "-c", "echo said here; exit 3"]) }
     }
 }

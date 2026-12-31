@@ -38,14 +38,17 @@ struct StrangerTests {
         let trial = try Trial()
         defer { trial.remove() }
         var numbers = Numbers(last: 0xBE0)
-        let (list, first, second) = (try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa"))
+        let (list, first, second) = (
+            try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa")
+        )
         for round in 0..<rounds {
             let other = damaged(list, &numbers)
             if other != list { #expect(!Trial.seal.fits(other, openPGP: first, quantumSafe: second), "round \(round)") }
             _ = Signature(damaged(first, &numbers))
             // Without the check of the signature, a list still leads to no file outside of its folder.
             let read = Release(list: String(decoding: other, as: UTF8.self))
-            #expect(read?.files.allSatisfy { !$0.name.contains("/") && $0.digest.count == 64 } ?? true, "round \(round)")
+            #expect(
+                read?.files.allSatisfy { !$0.name.contains("/") && $0.digest.count == 64 } ?? true, "round \(round)")
         }
     }
 

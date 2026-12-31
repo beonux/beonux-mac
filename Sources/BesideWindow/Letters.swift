@@ -11,7 +11,8 @@ enum Letters {
 
     /// Four times as large as it is shown, so that it stays sharp.
     static func mark(dark: Bool) -> NSImage {
-        guard let image = file("beonux-symbol-\(dark ? "white" : "black")", "svg").flatMap(NSImage.init(contentsOf:)) else {
+        guard let image = file("beonux-symbol-\(dark ? "white" : "black")", "svg").flatMap(NSImage.init(contentsOf:))
+        else {
             return NSImage()
         }
         image.size = NSSize(width: 220 * image.size.width / image.size.height, height: 220)
@@ -20,7 +21,8 @@ enum Letters {
 
     private static func font(_ name: String, size: CGFloat, weight: Int) -> Font {
         guard let url = file(name, "ttf"),
-            let found = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor], let first = found.first
+            let found = CTFontManagerCreateFontDescriptorsFromURL(url as CFURL) as? [CTFontDescriptor],
+            let first = found.first
         else { return .system(size: size, weight: weight > 500 ? .semibold : .regular) }
         // "wght" as the number that OpenType gives it.
         let thick = [kCTFontVariationAttribute: [0x7767_6874: weight]] as CFDictionary

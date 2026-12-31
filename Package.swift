@@ -15,6 +15,7 @@ let package = Package(
         .target(name: "BesideWindow", dependencies: ["Beside"], resources: [.copy("Resources")], swiftSettings: strict),
         // For us only: draws every screen into a picture, in both languages and both themes.
         .executableTarget(name: "pictures", dependencies: ["BesideWindow"], swiftSettings: strict),
-        .testTarget(name: "BesideTests", dependencies: ["Beside"], resources: [.copy("Release")], swiftSettings: strict),
+        .testTarget(
+            name: "BesideTests", dependencies: ["Beside"], resources: [.copy("Release")], swiftSettings: strict),
     ]
 )

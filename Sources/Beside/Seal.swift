@@ -16,7 +16,8 @@ struct Seal: Sendable {
     static let beonux = Seal(
         first: Data(base64Encoded: "epfldBcwh1UBz9/0BGZ9q8GN+s73+9vbq3zv+TnPlgI=")!,
         // The file is built into the app. Without it there is no app to start.
-        second: try! String(contentsOf: Bundle.module.url(forResource: "Keys/update-key", withExtension: "pem")!, encoding: .utf8)
+        second: try! String(
+            contentsOf: Bundle.module.url(forResource: "Keys/update-key", withExtension: "pem")!, encoding: .utf8)
     )
 
     /// Whether Beonux signed this list. A signature that cannot be read is a wrong one.
@@ -50,7 +51,8 @@ struct Signature {
     init?(_ file: Data) {
         var bytes = Reader(Data(file))
         // One packet of kind 2 with a length of one byte is all that gpg writes here.
-        guard bytes.take(1) == Data([0x88]), let length = bytes.number(1), let body = bytes.take(length), bytes.isEmpty else { return nil }
+        guard bytes.take(1) == Data([0x88]), let length = bytes.number(1), let body = bytes.take(length), bytes.isEmpty
+        else { return nil }
         var rest = Reader(body)
         // Version 4, the signature of a file, EdDSA, SHA-512.
         guard rest.take(4) == Data([4, 0, 22, 10]), let count = rest.number(2), rest.take(count) != nil,

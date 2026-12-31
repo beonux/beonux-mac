@@ -18,7 +18,8 @@ struct Trial {
     static let usr = "beonux-v3_0.0.1.usr.0a1b.raw.gz"
 
     init() throws {
-        base = FileManager.default.temporaryDirectory.appendingPathComponent("fetch-\(UInt32.random(in: 0...UInt32.max))")
+        base = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "fetch-\(UInt32.random(in: 0...UInt32.max))")
         (server, folder) = (base.appendingPathComponent("server"), base.appendingPathComponent("mac"))
         try FileManager.default.createDirectory(at: base, withIntermediateDirectories: true)
         try FileManager.default.copyItem(at: Trial.signed, to: server)
@@ -61,7 +62,8 @@ struct Trial {
         let trial = try Trial()
         defer { trial.remove() }
         _ = try trial.fetch().all()
-        for name in try FileManager.default.contentsOfDirectory(atPath: trial.server.path) where name.hasPrefix("beonux-v3") {
+        for name in try FileManager.default.contentsOfDirectory(atPath: trial.server.path)
+        where name.hasPrefix("beonux-v3") {
             try FileManager.default.removeItem(at: trial.server.appendingPathComponent(name))
         }
         #expect(try trial.fetch().all().version == "0.0.1")
@@ -74,8 +76,12 @@ struct Trial {
         try Data(count: 100).write(to: trial.folder.appendingPathComponent(Trial.usr))
         try Data("old".utf8).write(to: trial.folder.appendingPathComponent("beonux-v3_0.0.0.efi"))
         _ = try trial.fetch().all()
-        #expect(try digest(of: trial.folder.appendingPathComponent(Trial.usr)) == digest(of: Trial.signed.appendingPathComponent(Trial.usr)))
-        #expect(try FileManager.default.contentsOfDirectory(atPath: trial.folder.path).count == 4, "an old version stays behind")
+        #expect(
+            try digest(of: trial.folder.appendingPathComponent(Trial.usr))
+                == digest(of: Trial.signed.appendingPathComponent(Trial.usr)))
+        #expect(
+            try FileManager.default.contentsOfDirectory(atPath: trial.folder.path).count == 4,
+            "an old version stays behind")
     }
 
     @Test func aFileThatWasExchangedIsRefused() throws {
@@ -110,7 +116,9 @@ struct SealTests {
     @Test func bothSignaturesAreChecked() throws {
         let trial = try Trial()
         defer { trial.remove() }
-        let (list, first, second) = (try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa"))
+        let (list, first, second) = (
+            try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa")
+        )
         #expect(Trial.seal.fits(list, openPGP: first, quantumSafe: second))
         #expect(!Seal.beonux.fits(list, openPGP: first, quantumSafe: second), "signed by somebody else")
         if #available(macOS 26.0, *) {
@@ -124,7 +132,9 @@ struct SealTests {
         let trial = try Trial()
         defer { trial.remove() }
         // The other signature is right, so only the changed one can be the reason.
-        let (list, first, second) = (try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa"))
+        let (list, first, second) = (
+            try trial.file("SHA256SUMS"), try trial.file("SHA256SUMS.gpg"), try trial.file("SHA256SUMS.mldsa")
+        )
         #expect(Trial.seal.fits(list, openPGP: first, quantumSafe: second))
         // The two bytes in front of the numbers are only a hint for speed, and what is not signed may differ.
         for length in 0..<first.count { #expect(Signature(first.prefix(length)) == nil, "\(length) bytes") }
@@ -138,7 +148,9 @@ struct SealTests {
 
     /// People compare this number. OpenPGP makes it with SHA-1 from the key and the second in which it was made.
     @Test func theKeyInTheAppHasThePublishedFingerprint() {
-        let body = Data([4, 0x6B, 0x34, 0xCB, 0x63, 22, 9, 0x2B, 6, 1, 4, 1, 0xDA, 0x47, 0x0F, 1, 1, 7, 0x40]) + Seal.beonux.first
+        let body =
+            Data([4, 0x6B, 0x34, 0xCB, 0x63, 22, 9, 0x2B, 6, 1, 4, 1, 0xDA, 0x47, 0x0F, 1, 1, 7, 0x40])
+            + Seal.beonux.first
         let number = Insecure.SHA1.hash(data: Data([0x99, 0, UInt8(body.count)]) + body).hex
         #expect(number == "e6a8c8fdebd4a081c22c58f96ba711af81e156ae")
     }
@@ -151,7 +163,8 @@ struct SealTests {
     }
 
     @Test func aNumberOfTheSignatureMayBeShort() {
-        var short = Reader(Data([0, 9, 1, 2])), long = Reader(Data([1, 1] + [UInt8](repeating: 1, count: 40)))
+        var short = Reader(Data([0, 9, 1, 2]))
+        var long = Reader(Data([1, 1] + [UInt8](repeating: 1, count: 40)))
         #expect(short.long() == Data(count: 30) + Data([1, 2]))
         #expect(long.long() == nil, "257 bits")
     }
@@ -179,7 +192,8 @@ struct ReleaseTests {
 
 @Suite(.serialized) struct WriteTests {
     private func file(_ text: Data, _ work: (URL) throws -> Void) throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("write-\(UInt32.random(in: 0...UInt32.max))")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(
+            "write-\(UInt32.random(in: 0...UInt32.max))")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: folder) }
         let plain = folder.appendingPathComponent("part")
@@ -193,7 +207,8 @@ struct ReleaseTests {
             let target = packed.deletingLastPathComponent().appendingPathComponent("disk")
             try Data(repeating: 7, count: 2000).write(to: target)
             try Write.unpack(packed, to: target.path, size: 1024)
-            #expect(try Data(contentsOf: target) == Data("new".utf8) + Data(count: 1021) + Data(repeating: 7, count: 976))
+            #expect(
+                try Data(contentsOf: target) == Data("new".utf8) + Data(count: 1021) + Data(repeating: 7, count: 976))
         }
     }
 
@@ -201,9 +216,13 @@ struct ReleaseTests {
         try file(Data(count: 2000)) { packed in
             let target = packed.deletingLastPathComponent().appendingPathComponent("disk")
             try Data(count: 4000).write(to: target)
-            #expect(throws: Trouble.failed("the file does not fit")) { try Write.unpack(packed, to: target.path, size: 1000) }
+            #expect(throws: Trouble.failed("the file does not fit")) {
+                try Write.unpack(packed, to: target.path, size: 1000)
+            }
             try Data("no gzip".utf8).write(to: packed)
-            #expect(throws: Trouble.failed("the file does not fit")) { try Write.unpack(packed, to: target.path, size: 1000) }
+            #expect(throws: Trouble.failed("the file does not fit")) {
+                try Write.unpack(packed, to: target.path, size: 1000)
+            }
         }
     }
 
@@ -215,7 +234,8 @@ struct ReleaseTests {
 
     /// From the signed files to the partitions, on a disk that is only a file.
     @Test func aFetchedReleaseReachesThePartitionsOfATrialDisk() throws {
-        let trial = try Trial(), disk = try FileDisk(gigabytes: 200)
+        let trial = try Trial()
+        let disk = try FileDisk(gigabytes: 200)
         defer { trial.remove() }
         let files = try trial.fetch().all()
         let place = Place(run: runProgram, record: disk.folder.appendingPathComponent("record"))
@@ -223,7 +243,9 @@ struct ReleaseTests {
         let devices = try place.add(to: mac, space: Space.shared(size: mac.size, smallest: mac.smallest).get())
         // Writing and reading back 4 GB takes many minutes on a slow Mac, so only `make full` fills the largest part.
         let full = ProcessInfo.processInfo.environment["BEONUX_FULL"] != nil
-        let parts = Parts.all.map { Parts.Part(name: $0.name, kind: $0.kind, size: full ? $0.size : min($0.size, 64 * Parts.mebibyte)) }
+        let parts = Parts.all.map {
+            Parts.Part(name: $0.name, kind: $0.kind, size: full ? $0.size : min($0.size, 64 * Parts.mebibyte))
+        }
         var last = 0.0
         try Write.all(files, to: devices, parts: parts) { last = $0 }
         #expect(last == 1)

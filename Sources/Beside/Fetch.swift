@@ -19,7 +19,9 @@ public struct Fetch {
 
     /// `folder` keeps what has arrived, so that the next try goes on from there.
     public init(run: @escaping Run, folder: URL) {
-        self.init(run: run, folder: folder, address: "https://github.com/beonux/beonux-core/releases/latest/download", seal: .beonux)
+        self.init(
+            run: run, folder: folder, address: "https://github.com/beonux/beonux-core/releases/latest/download",
+            seal: .beonux)
     }
 
     init(run: @escaping Run, folder: URL, address: String, seal: Seal) {
@@ -35,7 +37,9 @@ public struct Fetch {
         else { throw Trouble.untrue }
         try clean(keeping: Set(release.files.map(\.name)))
         for file in release.files { try fetch(file) }
-        return Checked(version: release.version, start: place(release.start.name), parts: release.parts.mapValues { place($0.name) })
+        return Checked(
+            version: release.version, start: place(release.start.name),
+            parts: release.parts.mapValues { place($0.name) })
     }
 
     /// Give the space back once Beonux is on the disk.
@@ -70,8 +74,10 @@ public struct Fetch {
     /// macOS's own `curl` goes on from the last byte that has arrived.
     private func get(_ name: String) throws {
         do {
-            _ = try run(["curl", "--fail", "--location", "--silent", "--show-error", "--retry", "5", "--connect-timeout", "20",
-                         "--continue-at", "-", "--output", place(name).path, "\(address)/\(name)"])
+            _ = try run([
+                "curl", "--fail", "--location", "--silent", "--show-error", "--retry", "5", "--connect-timeout", "20",
+                "--continue-at", "-", "--output", place(name).path, "\(address)/\(name)",
+            ])
         } catch { throw Trouble.offline }
     }
 }

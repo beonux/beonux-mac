@@ -28,7 +28,8 @@ public enum Parts {
     /// on the same Mac may use the same kinds, and must stay. Apple's tool puts a small partition of its own
     /// behind some of them; it goes with the one before it.
     static func found(in list: [String: Any], record: Set<String>) -> [String] {
-        var ours: [String] = [], lastWasOurs = false
+        var ours: [String] = []
+        var lastWasOurs = false
         for part in Listed.all(in: list) {
             lastWasOurs = record.contains(part.number) || (lastWasOurs && part.isApples)
             if lastWasOurs { ours.append(part.device) }

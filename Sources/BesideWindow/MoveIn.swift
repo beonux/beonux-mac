@@ -16,7 +16,8 @@ public struct MoveIn: View {
     let pressOther: () -> Void
     @Environment(\.colorScheme) private var scheme
 
-    public init(_ screen: Screen, french: Bool, press: @escaping () -> Void = {}, pressOther: @escaping () -> Void = {}) {
+    public init(_ screen: Screen, french: Bool, press: @escaping () -> Void = {}, pressOther: @escaping () -> Void = {})
+    {
         self.screen = screen
         words = Words(for: screen, french: french)
         self.press = press
@@ -48,14 +49,16 @@ public struct MoveIn: View {
     }
 
     private var mark: some View {
-        Image(nsImage: Letters.mark(dark: scheme == .dark)).resizable().scaledToFit().frame(height: 55).accessibilityHidden(true)
+        Image(nsImage: Letters.mark(dark: scheme == .dark)).resizable().scaledToFit().frame(height: 55)
+            .accessibilityHidden(true)
     }
 
     private var steps: some View {
         VStack(alignment: .leading, spacing: 13) {
             ForEach(Array(words.steps.enumerated()), id: \.offset) { place, step in
                 HStack(alignment: .firstTextBaseline, spacing: 13) {
-                    Text("\(place + 1)").font(Letters.title(21)).foregroundStyle(scheme == .dark ? ink : Self.indigo).frame(width: 13)
+                    Text("\(place + 1)").font(Letters.title(21)).foregroundStyle(scheme == .dark ? ink : Self.indigo)
+                        .frame(width: 13)
                     Text(step).font(Letters.text(17)).foregroundStyle(ink).multilineTextAlignment(.leading)
                 }
             }
@@ -68,7 +71,9 @@ public struct MoveIn: View {
         } else {
             HStack(spacing: 13) {
                 if let other = words.other { choice(other, filled: false, act: pressOther) }
-                if let button = words.button { choice(button, filled: true, act: press).keyboardShortcut(.defaultAction) }
+                if let button = words.button {
+                    choice(button, filled: true, act: press).keyboardShortcut(.defaultAction)
+                }
             }
         }
     }
