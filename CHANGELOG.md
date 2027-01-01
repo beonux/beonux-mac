@@ -9,6 +9,7 @@
 
 ### Changes
 
+- Three decisions have a page of their own, in `docs/adr`: who changes the disk, who chooses the size, and where the app will come from.
 - The tests also run on macOS 15, where the app checks one signature. `make lint` looks at the form of the Swift code.
 - A manual, and pages on packaging, on checking a release and on what we take from others.
 - `make bench` measures how fast a file is checked and written. `make pages` runs every check that needs no Mac.

@@ -219,6 +219,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [Manual](docs/USER-MANUAL.md): which Macs, what will happen, and how to go back
 - [What a person does and sees](docs/EXPERIENCE.md): the whole way, and what was cut from it
 - [Architecture](docs/ARCHITECTURE.md): how the parts fit together
+- [Decisions](docs/adr/README.md): what was decided, and why
 - [Threat model](docs/THREAT_MODEL.md): what it protects against, and what not
 - [Development](DEVELOPMENT.md): the commands
 - [Packaging](docs/PACKAGING.md), [checking a release](docs/VERIFYING.md) and [what we take from others](docs/DEPENDENCIES.md)
