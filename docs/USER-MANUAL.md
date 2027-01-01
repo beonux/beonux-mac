@@ -14,7 +14,9 @@ Click the Apple menu, then **About This Mac**.
 | Chip: Apple M1 or later | Beonux cannot start on it yet |
 | Processor: Intel, without that chip | This app is not for it. A USB stick may work |
 
-To see whether it has the T2 chip, hold Option, open the Apple menu and choose **System Information**. Select **Controller** or **iBridge**. Most Intel Macs from 2018 to 2020 have it, and so has the iMac Pro. The iMac of 2019 does not. Apple has [the whole list](https://support.apple.com/en-us/103265).
+To see whether it has the T2 chip, hold Option, open the Apple menu and choose **System Information**. Select **Controller** or **iBridge**.
+
+Most Intel Macs from 2018 to 2020 have it, and so has the iMac Pro. The iMac of 2019 does not. Apple has [the whole list](https://support.apple.com/en-us/103265).
 
 You need macOS 13 or later. You also need free space: 30 GB for macOS and at least 32 GB for Beonux.
 
