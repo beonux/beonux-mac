@@ -6,13 +6,13 @@
 
 ## What is in the way today
 
-Trying Beonux on a Mac takes a USB key, a program that writes it, a checksum to compare, a script in Terminal for Wi-Fi, a visit to Recovery, and the Option key held at the right moment. Each step is a place to give up.
+Trying Beonux on a Mac takes a USB stick, a program that writes it, a checksum to compare, a script in Terminal for Wi-Fi, a visit to Recovery, and the Option key held at the right moment. Each step is a place to give up.
 
 ## What was cut
 
 | Gone | Because |
 | :--- | :--- |
-| The USB key and the program that writes it | the Mac has a disk already |
+| The USB stick and the program that writes it | the Mac has a disk already |
 | Comparing a checksum | the app checks the signature and says nothing unless it is wrong |
 | The script for Wi-Fi | the app takes the files from macOS by itself |
 | Choosing between Try and Install | starting Beonux is trying it, and keeping it needs no second installation |

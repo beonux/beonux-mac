@@ -62,7 +62,7 @@
 
 **In preparation: there is nothing to download yet.** The part that makes room and takes Beonux away again works on a disk that is only a file. Nobody has tried it on a real Mac.
 
-To start Beonux on such a Mac from a USB key, read [Beonux on a Mac](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md).
+To start Beonux on such a Mac from a USB stick, read [Beonux on a Mac](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md).
 
 ---
 
@@ -138,7 +138,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Screens | Every screen in English and French, light and dark | Drawn, not yet in a window |
 | Download | Fetch Beonux, check its signatures and go on after a break | Works with a trial release; Beonux itself has no release yet |
 | Disk | Write Beonux into its place and read it back | Works on a disk that is only a file |
-| Wi-Fi | Copy the Wi-Fi files from macOS | A [script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) in beonux-core does it for a USB key |
+| Wi-Fi | Copy the Wi-Fi files from macOS | A [script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) in beonux-core does it for a USB stick |
 | Start | Put the start files in place | Not yet |
 | Start | Start Beonux without holding a key | Not yet |
 
@@ -148,7 +148,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 
 ## Ecosystem comparison
 
-There is no comparison with another project yet. [What a person does and sees](docs/EXPERIENCE.md) compares the app with today’s way, a USB key, step by step.
+There is no comparison with another project yet. [What a person does and sees](docs/EXPERIENCE.md) compares the app with today’s way, a USB stick, step by step.
 
 ---
 
