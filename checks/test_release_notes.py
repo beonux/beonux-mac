@@ -17,7 +17,7 @@ SPEC = importlib.util.spec_from_file_location("release_notes", SCRIPT)
 NOTES = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(NOTES)
 
-TOP = "# Changelog\n\n## [{}]\n\n### Highlights\n\n"
+TOP = "# Changelog\n\n## [{}] - 2027-01-02\n\n### Highlights\n\n"
 TWO = "* **Fast**: it is quick.\n* **Safe**: it is signed.\n\n### Changes\n\n- One.\n\n## [0.0.1] - before\n"
 SAID = "<!-- by GitHub -->\n## What's Changed\n* One by @a in https://a.example/1\n\n**Full Changelog**: https://a.example/c\n"
 
@@ -53,8 +53,11 @@ class NotesTests(unittest.TestCase):
     def test_a_trial_says_that_it_is_one(self) -> None:
         """It may take what has no version yet. A release may not."""
         self.assertIn("a trial of tool 0.0.2", self.notes(TOP.format("Unreleased") + TWO))
-        with self.assertRaisesRegex(SystemExit, "0.0.2 has 0 highlights"):
-            self.notes(TOP.format("Unreleased") + TWO, SAID)
+        undated = TOP.format("0.0.2").replace("2027-01-02", "Unreleased")
+        self.assertIn("a trial of tool 0.0.2", self.notes(undated + TWO))
+        for heading in (TOP.format("Unreleased"), undated):
+            with self.assertRaisesRegex(SystemExit, "heading of 0.0.2 has no day"):
+                self.notes(heading + TWO, SAID)
 
     def test_one_highlight_or_five_stop_the_release(self) -> None:
         """The standard asks for two to four."""
