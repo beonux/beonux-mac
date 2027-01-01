@@ -68,7 +68,7 @@ To start Beonux on such a Mac from a USB key, read [Beonux on a Mac](https://git
 
 ## Requirements
 
-Macs with an Intel processor and Apple's T2 chip, made from 2018 to 2020, with macOS 13 or later. Macs with an Apple processor (M1 and later) cannot start Beonux.
+Macs with an Intel processor and Apple's T2 chip, with macOS 13 or later. Most Intel Macs made from 2018 to 2020 have that chip. Macs with an Apple processor (M1 and later) cannot start Beonux.
 
 To build it, you need a Mac with the command line tools of Xcode, and no other package.
 
